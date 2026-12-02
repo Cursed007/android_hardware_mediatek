@@ -1,4 +1,5 @@
 service vendor.boot-mediatek /vendor/bin/hw/android.hardware.boot-service.mediatek
     class early_hal
     user root
-    group root
+    # TEE init keeps the UFS boot node system:system 0660.
+    group root system
