@@ -274,7 +274,11 @@ void VendorInterface::Close() {
     }
 
     if (lib_interface_ != nullptr) {
-        lib_interface_->op(BT_VND_OP_USERIAL_CLOSE, nullptr);
+        // MediaTek preserves Finder mode only when the whole device is shutting down.
+        char shutdown_reason[PROPERTY_VALUE_MAX];
+        uint8_t keep_finder_mode =
+                property_get("sys.shutdown.requested", shutdown_reason, nullptr) > 0;
+        lib_interface_->op(BT_VND_OP_USERIAL_CLOSE, &keep_finder_mode);
 
         int power_state = BT_VND_PWR_OFF;
         lib_interface_->op(BT_VND_OP_POWER_CTRL, &power_state);
